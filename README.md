@@ -4,13 +4,13 @@
 [![DOI](https://zenodo.org/badge/614934863.svg)](https://zenodo.org/badge/latestdoi/614934863)
 
 
-# Sewer Defects
+# Détection de Défauts dans les Égouts
 
-This Python project repository focuses on processing CCTV images of sewer pipes and provides multiple functionalities, including automated defect detection, camera calibration, and defect size estimation. The project utilizes the Ultralytics YOLO v8 model for defect detection and provides modules for camera calibration using the 'Checkerboard' and 'Box' methods. It also offers object size estimation by leveraging a reference object in the video.
+Ce dépôt Python se concentre sur le traitement d'images CCTV de conduites d'égout et propose plusieurs fonctionnalités : détection automatique de défauts, calibration de caméra et estimation de la taille des défauts. Le projet utilise le modèle Ultralytics YOLO v8 pour la détection de défauts et fournit des modules de calibration de caméra via les méthodes « Checkerboard » et « Box ». Il offre également une estimation de la taille des objets en s'appuyant sur un objet de référence dans la vidéo.
 
 ## Structure
 
-The repository has the following structure:
+Le dépôt est organisé comme suit :
 
 ```
 sewer_defects/
@@ -60,123 +60,123 @@ sewer_defects/
 ```
 
 
-## Functionality
+## Fonctionnalités
 
-### 1. Defect Detection
+### 1. Détection de Défauts
 
 <img src="coudlabs/sewer_defects.gif" alt="Sewer Defects Detection" width="245" align="right">
 
-The project utilizes the YOLO v8 model provided by Ultralytics for detecting defects in sewer pipes (for YOLO see [here](https://github.com/ultralytics/ultralytics)). The model follows these steps:
+Le projet utilise le modèle YOLO v8 d'Ultralytics pour détecter les défauts dans les conduites d'égout (voir la documentation YOLO [ici](https://github.com/ultralytics/ultralytics)). Le modèle suit les étapes suivantes :
 
-1.1. **Data collection & labelling**. Collect images of defects in sewer pipes and label them using [YoloLabel](https://github.com/developer0hye/Yolo_Label). [This video](https://drive.google.com/file/d/1CTeDLK8DkOE8SMFm0joFSnadAJ92aY35/view?usp=drive_link) shows how YoloLabel can be used to label defects in CCTV images.
-Create a folder on your computer named something like `data` or `sewer defects data` and store the labeled images and their corresponding label files in a subfolder named `labelled_images`.
+1.1. **Collecte et étiquetage des données**. Collectez des images de défauts dans les conduites d'égout et étiquetez-les avec [YoloLabel](https://github.com/developer0hye/Yolo_Label). [Cette vidéo](https://drive.google.com/file/d/1CTeDLK8DkOE8SMFm0joFSnadAJ92aY35/view?usp=drive_link) montre comment utiliser YoloLabel pour étiqueter les défauts dans des images CCTV.
+Créez un dossier sur votre ordinateur (par exemple `data` ou `sewer defects data`) et stockez les images étiquetées avec leurs fichiers de labels dans un sous-dossier nommé `labelled_images`.
 
-1.2. **Check labels**. Check the data using the [`check_data.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/check_data.ipynb) notebook or the [`check_data.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/check_data.py) GUI provided in the `coudlabs/examples/defect_detection_examples` folder. An exe version of the GUI is available [here](https://drive.google.com/file/d/1L_W1-QtmBmi7BljkhNeRFYMS9lJUhPvv/view?usp=drive_link).
+1.2. **Vérification des labels**. Vérifiez les données avec le notebook [`check_data.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/check_data.ipynb) ou l'interface graphique [`check_data.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/check_data.py) dans le dossier `coudlabs/examples/defect_detection_examples`. Une version exécutable (.exe) est disponible [ici](https://drive.google.com/file/d/1L_W1-QtmBmi7BljkhNeRFYMS9lJUhPvv/view?usp=drive_link).
 
-1.3. **Data preperation**. Prepare the data for model training using the [`prepare_data.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/prepare_data.ipynb) notebook or the [`prepare_data.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/prepare_data.py) GUI in the `coudlabs/examples/defect_detection_examples` folder. An exe version of the GUI is provided at this [link](https://drive.google.com/file/d/1UYIqswJ--HOyypuYpIfMdGgno7c0WlsV/view?usp=drive_link). This process splits the data into training, validation, and test subsets and copies them into the [`data`](https://github.com/ehsankazemi47/sewer_defects/tree/coudlabs/coudlabs/data) folder under `cloudlabs`. Modify the [`data.yaml`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/data/data.yaml) file in the `cudlabs/data` folder accordingly. The YOLO model will read this file for training and validation. In this file, you need to set the path to the training dataset and list the label names in the same order used in Section 1.1 to label the defect in the images. These labels in the pcurrent version of the model are `ObsPlc`, `ObsDep`, `ObsRot`, `Jnt`, `Crk`, `DmgHol`, `DmgSev` and `Cor` denoting Obstacle - block, Obstacle - deposited, Obstacle - tree root, Joint, Crack, Damage - hole, Damage - severe (deformed, collapsed) and Corrosion, respectively.
+1.3. **Préparation des données**. Préparez les données pour l'entraînement du modèle avec le notebook [`prepare_data.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/prepare_data.ipynb) ou l'interface graphique [`prepare_data.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/prepare_data.py) dans le dossier `coudlabs/examples/defect_detection_examples`. Une version .exe est disponible à ce [lien](https://drive.google.com/file/d/1UYIqswJ--HOyypuYpIfMdGgno7c0WlsV/view?usp=drive_link). Ce processus divise les données en sous-ensembles d'entraînement, de validation et de test, et les copie dans le dossier [`data`](https://github.com/ehsankazemi47/sewer_defects/tree/coudlabs/coudlabs/data) sous `cloudlabs`. Modifiez ensuite le fichier [`data.yaml`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/data/data.yaml) dans le dossier `coudlabs/data`. Le modèle YOLO lira ce fichier pour l'entraînement et la validation. Vous devez y définir le chemin vers le jeu de données et lister les noms des labels dans le même ordre que celui utilisé à l'étape 1.1. Les labels de la version actuelle du modèle sont : `ObsPlc`, `ObsDep`, `ObsRot`, `Jnt`, `Crk`, `DmgHol`, `DmgSev` et `Cor`, désignant respectivement Obstacle - bouchon, Obstacle - dépôt, Obstacle - racine, Joint, Fissure, Dommage - trou, Dommage - sévère (déformé, effondré) et Corrosion.
 
-1.4. **Train & test**. Train and test the model using the [`train_and_test.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/train_and_test.ipynb) notebook in the `coudlabs/examples/defect_detection_examples` folder. The results of training and the trained model weights will be saved under `cloudlabs/trained_models`.
+1.4. **Entraînement et test**. Entraînez et testez le modèle avec le notebook [`train_and_test.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/train_and_test.ipynb) dans le dossier `coudlabs/examples/defect_detection_examples`. Les résultats d'entraînement et les poids du modèle seront sauvegardés sous `cloudlabs/trained_models`.
 
-1.5. **Predcit**. To predict defects in unseen images, use the [`detect_unseen.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/detect_unseen.ipynb) notebook in the `coudlabs/examples/defect_detection_examples` folder.
+1.5. **Prédiction**. Pour détecter des défauts sur de nouvelles images, utilisez le notebook [`detect_unseen.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/detect_unseen.ipynb) dans le dossier `coudlabs/examples/defect_detection_examples`.
 
-### 2. Camera Calibration
+### 2. Calibration de Caméra
 
-The project provides two methods for calibrating a camera: Checkerboard and Box. These methods are useful when the specifications - especially the focal length - of the camera recording the images are unknown.
+Le projet propose deux méthodes de calibration de caméra : Checkerboard et Box. Ces méthodes sont utiles lorsque les caractéristiques de la caméra — notamment la longueur focale — sont inconnues.
 
-2.1. **Checkerboard method**. To calibrate the camera using a checkerboard image, use the [`calib_checkerboard.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/camera_calibration_examples/calib_checkerboard.ipynb) notebook in the `coudlabs/examples/camera_calibration_examples` folder. This code can handle both video and group of images to calibrate the camera. The checkerboard shoud be moving in different directions and/or distances to the camera.
+2.1. **Méthode Checkerboard**. Pour calibrer la caméra à partir d'une image de damier, utilisez le notebook [`calib_checkerboard.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/camera_calibration_examples/calib_checkerboard.ipynb) dans le dossier `coudlabs/examples/camera_calibration_examples`. Ce code gère aussi bien les vidéos que les groupes d'images. Le damier doit se déplacer dans différentes directions et/ou à différentes distances de la caméra.
 
-2.2. **Box method**. To calibrate the camera using an object with a known size (like a joint), label the object in images with the oject at different distances from the camera and then use the [`calib_box.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/camera_calibration_examples/calib_box.ipynb) notebook in the `coudlabs/examples/camera_calibration_examples` folder.
+2.2. **Méthode Box**. Pour calibrer la caméra à partir d'un objet de taille connue (comme un joint), étiquetez l'objet sur des images prises à différentes distances, puis utilisez le notebook [`calib_box.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/camera_calibration_examples/calib_box.ipynb) dans le dossier `coudlabs/examples/camera_calibration_examples`.
 
-These calibration models can be applied to videos or groups of still images. The outputs of the models include the calibration matrix from which the focal length can be obtained.
+Ces modèles de calibration peuvent être appliqués à des vidéos ou à des groupes d'images fixes. Les sorties incluent la matrice de calibration à partir de laquelle la longueur focale peut être obtenue.
 
-### 3. Object Size Estimation
+### 3. Estimation de la Taille des Objets
 
-The project provides modules for measuring the size of an object in a video. This functionality is useful for mapping the detected defects to standard defect classifications based on their sizes and positions.
+Le projet fournit des modules pour mesurer la taille d'un objet dans une vidéo. Cette fonctionnalité est utile pour associer les défauts détectés à des classifications standard en fonction de leur taille et de leur position.
 
-To measure the size of an object, follow these steps:
+Pour mesurer la taille d'un objet, suivez ces étapes :
 
-3.1. **Camera specifications**. Calibrate the camera (if the focal length is unknown) using one of the methods presented in the previous  section, depending on the availability of a checkerboard image.
+3.1. **Caractéristiques de la caméra**. Calibrez la caméra (si la longueur focale est inconnue) à l'aide d'une des méthodes de la section précédente, selon la disponibilité d'une image de damier.
 
-3.2. **Size estimation using a reference object**. Use the [`object_size.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/object_size_estimation_examples/object_size.ipynb) notebook or the [`object_size.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/object_size_estimation_examples/object_size.py) GUI provided in the `coudlabs/examples/object_size_estimation_examples` folder to estimate the size of an object based on the known size of a reference object, such as a joint. This functionality requires the focal length of the camera and a reference object in the video. For running this module, an exe version of the GUI is also available at this [link](https://drive.google.com/file/d/1eyXLkkjrj9-Flr6CQTzy-hC2Ya4rijXf/view?usp=drive_link).
-
-
-## Usage
-
-### 1. Defect Detection
-
-To use the defect detection functionality, follow these steps (you can use the set of labelled images provided at this [link](https://drive.google.com/drive/u/1/folders/1N3M5Ud39WPRZuprVbn3ed1W-14b-XKLi) to follow the steps. Note that this is a small dataset provided for demonstration of the model usage - it should not be expected to achieve an accurate training / prediction using this dataset):
-
-1. Clone the repository to your local machine.
-2. Install the required dependencies mentioned in the [`requirements.txt`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/requirements.txt) file.
-3. Navigate to the `sewer_defects/examples/defect_detection_examples` folder.
-4. Open the [`check_data.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/check_data.ipynb) notebook or run one of the GUIs ([`check_data.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/check_data.py) or [`check_data.exe`](https://drive.google.com/file/d/1L_W1-QtmBmi7BljkhNeRFYMS9lJUhPvv/view?usp=drive_link).
-   - This will display the labeled images along with their bounding boxes to verify the correctness of the data.
-   - **Input**: Path to data.
-   - **Output**: Visualization of labeled images with bounding boxes.
-
-5. Once you have verified the data, open the [`prepare_data.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/prepare_data.ipynb) notebook or run one of the GUIs ([`prepare_data.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/prepare_data.py) or [`prepare_data.exe`](https://drive.google.com/file/d/1UYIqswJ--HOyypuYpIfMdGgno7c0WlsV/view?usp=drive_link)).
-   - This will split the data into training, validation, and test subsets based on user preference and copy them into the `data` folder under `cloudlabs`.
-   - Modify the `data.yaml` file in the `data` folder according to your dataset.
-   - **Input**: Path to data and ratio for data splitting.
-   - **Output**: Data split into training, validation, and test subsets in the `data` folder.
-
-6. To train and test the defect detection model, open the [`train_and_test.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/train_and_test.ipynb) notebook.
-   - Follow the instructions provided in the notebook to train the model using the prepared data and evaluate its performance on the test set.
-   - **Input**:
-     - Pre-trained model name, e.g. `yolov8l.pt`.
-     - Arguments to the YOLO train function, e.g. `epoches` and `imgsz`
-     - Path to the data YAML containing the info about the prepared dataset (e.g., `coudlabs/data/data.yaml`).
-   - **Output**: Statistics of input data, results of training, and trained model weights saved under `cloudlabs/trained_models` folder.
-
-7. To predict defects in unseen images, open the [`detect_unseen.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/detect_unseen.ipynb) notebook.
-   - Set the paths to the trained model and the unseen images, then run the notebook.
-   - **Input**:
-     - `model_path`: Path to the trained model file (e.g., `cloudlabs/trained_models/model_2023-06-09-11-36-49/weights/best.pt`).
-     - `image_folder`: Path to the folder containing the unseen images (e.g., `path/to/unseen/images`).
-   - **Output**: Visualization of predicted defects in unseen images with confidence scores.
-
-### 2. Camera Calibration
-
-To calibrate the camera using the provided methods, follow these steps:
-
-1. Collect images or videos for camera calibration. 
-2. Navigate to the `sewer_defects/examples/camera_calibration_examples` folder.
-3. To calibrate the camera using a checkerboard image, open the [`calib_checkerboard.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/camera_calibration_examples/calib_checkerboard.ipynb) notebook.
-   - Follow the step-by-step instructions provided in the notebook to calibrate the camera and obtain the calibration matrix.
-   - **Input**: Path to image; checkerboard dimensions, real size of square on the checkerboard.
-   - **Output**: Calibration matrix including focal length.
-   - You can use the data provided at this [link](https://drive.google.com/drive/folders/1Jd_tokxHcx2B3DwX9wiGJ3UBnIxShind?usp=drive_link) to examine the model usage.
-
-4. To calibrate the camera using a labeled object with a known size (like a joint), open the [`calib_box.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/camera_calibration_examples/calib_box.ipynb) notebook.
-   - Follow the instructions in the notebook to calibrate the camera and obtain the calibration matrix.
-   - **Input**: Path to image; width and height of object.
-   - **Output**: Calibration matrix including focal length.
-   - You can use the data provided at this [link](https://drive.google.com/drive/u/1/folders/1QI4C71A9831hVXz8YHqBPtTgtgactjVV) to examine the model usage.
-
-### 3. Object Size Estimation
-
-To estimate the size of an object, follow these steps:
-
-1. Ensure that the camera has been calibrated using either the checkerboard or box method. If the focal length is unknown, follow the camera calibration steps mentioned above.
-2. The model can only estimate the size of an object in a video (sequence of frames) where a reference object (e.g., a joint) is also present. This is because a 3D problem is solved in 2D.
-3. Navigate to the `sewer_defects/examples/object_size_estimation_examples` folder.
-4. Open the [`object_size.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/object_size_estimation_examples/object_size.ipynb) notebook or run one of the GUIs ([`object_size.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/object_size_estimation_examples/object_size.py) or [`object_size.exe`](https://drive.google.com/file/d/1eyXLkkjrj9-Flr6CQTzy-hC2Ya4rijXf/view?usp=drive_link)).
-   - Modify the paths to the calibrated camera parameters and the video containing the reference object.
-   - **Input**:
-     - Path to data.
-     - Camera's focal length.
-     - Real size of the reference object (e.g. diameter of a pipe as the height of a joint).
-   - **Output**: Estimated size of the object.
-   - You can use the data provided at this [link](https://drive.google.com/drive/u/1/folders/1U2gcpszOSbs0goN-ymdrUqw5MvOlxQTJ) to test the model usage.
-
-Please note that for each functionality, there are additional files and configurations that may need to be adjusted based on your specific dataset and requirements.
+3.2. **Estimation de la taille via un objet de référence**. Utilisez le notebook [`object_size.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/object_size_estimation_examples/object_size.ipynb) ou l'interface graphique [`object_size.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/object_size_estimation_examples/object_size.py) dans le dossier `coudlabs/examples/object_size_estimation_examples` pour estimer la taille d'un objet à partir d'un objet de référence de taille connue (par exemple un joint). Cette fonctionnalité nécessite la longueur focale de la caméra et un objet de référence dans la vidéo. Une version .exe est également disponible à ce [lien](https://drive.google.com/file/d/1eyXLkkjrj9-Flr6CQTzy-hC2Ya4rijXf/view?usp=drive_link).
 
 
-## Data
+## Utilisation
 
-A few sample data are provided in this [Google Drive folder](https://drive.google.com/drive/u/1/folders/1BoLSWbCj6WimaW4-Wca3CPkpgW5HJUqH) for testing and experimentation purposes. Please note that the labeled images included in the dataset are a small sample and may not yield accurate results when training the defect detection model. However, these data are freely available for use, and as long as you cite this project, there are no copyright issues (see [project license](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/LICENSE)).
+### 1. Détection de Défauts
+
+Pour utiliser la détection de défauts, suivez ces étapes (vous pouvez utiliser le jeu d'images étiquetées disponible à ce [lien](https://drive.google.com/drive/u/1/folders/1N3M5Ud39WPRZuprVbn3ed1W-14b-XKLi). Il s'agit d'un petit jeu de données fourni à titre de démonstration — ne vous attendez pas à des résultats d'entraînement précis avec ces données) :
+
+1. Clonez le dépôt sur votre machine locale.
+2. Installez les dépendances listées dans le fichier [`requirements.txt`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/requirements.txt).
+3. Accédez au dossier `sewer_defects/examples/defect_detection_examples`.
+4. Ouvrez le notebook [`check_data.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/check_data.ipynb) ou lancez une des interfaces graphiques ([`check_data.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/check_data.py) ou [`check_data.exe`](https://drive.google.com/file/d/1L_W1-QtmBmi7BljkhNeRFYMS9lJUhPvv/view?usp=drive_link)).
+   - Affiche les images étiquetées avec leurs boîtes englobantes pour vérifier la qualité des données.
+   - **Entrée** : Chemin vers les données.
+   - **Sortie** : Visualisation des images étiquetées avec boîtes englobantes.
+
+5. Une fois les données vérifiées, ouvrez le notebook [`prepare_data.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/prepare_data.ipynb) ou lancez une des interfaces graphiques ([`prepare_data.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/prepare_data.py) ou [`prepare_data.exe`](https://drive.google.com/file/d/1UYIqswJ--HOyypuYpIfMdGgno7c0WlsV/view?usp=drive_link)).
+   - Divise les données en sous-ensembles d'entraînement, de validation et de test, et les copie dans le dossier `data` sous `cloudlabs`.
+   - Modifiez le fichier `data.yaml` dans le dossier `data` selon votre jeu de données.
+   - **Entrée** : Chemin vers les données et ratio de découpage.
+   - **Sortie** : Données divisées en sous-ensembles dans le dossier `data`.
+
+6. Pour entraîner et tester le modèle, ouvrez le notebook [`train_and_test.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/train_and_test.ipynb).
+   - Suivez les instructions du notebook pour entraîner le modèle et évaluer ses performances sur le jeu de test.
+   - **Entrée** :
+     - Nom du modèle pré-entraîné, ex. `yolov8l.pt`.
+     - Arguments de la fonction d'entraînement YOLO, ex. `epochs` et `imgsz`.
+     - Chemin vers le fichier YAML du jeu de données (ex. `coudlabs/data/data.yaml`).
+   - **Sortie** : Statistiques des données, résultats d'entraînement et poids du modèle sauvegardés sous `cloudlabs/trained_models`.
+
+7. Pour détecter des défauts sur de nouvelles images, ouvrez le notebook [`detect_unseen.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/defect_detection_examples/detect_unseen.ipynb).
+   - Définissez les chemins vers le modèle entraîné et les nouvelles images, puis exécutez le notebook.
+   - **Entrée** :
+     - `model_path` : Chemin vers le fichier du modèle entraîné (ex. `cloudlabs/trained_models/model_2023-06-09-11-36-49/weights/best.pt`).
+     - `image_folder` : Chemin vers le dossier contenant les nouvelles images (ex. `path/to/unseen/images`).
+   - **Sortie** : Visualisation des défauts détectés avec les scores de confiance.
+
+### 2. Calibration de Caméra
+
+Pour calibrer la caméra avec les méthodes fournies, suivez ces étapes :
+
+1. Collectez des images ou vidéos pour la calibration.
+2. Accédez au dossier `sewer_defects/examples/camera_calibration_examples`.
+3. Pour calibrer avec une image de damier, ouvrez le notebook [`calib_checkerboard.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/camera_calibration_examples/calib_checkerboard.ipynb).
+   - Suivez les instructions pas à pas pour obtenir la matrice de calibration.
+   - **Entrée** : Chemin vers l'image ; dimensions du damier ; taille réelle d'un carré.
+   - **Sortie** : Matrice de calibration incluant la longueur focale.
+   - Vous pouvez utiliser les données disponibles à ce [lien](https://drive.google.com/drive/folders/1Jd_tokxHcx2B3DwX9wiGJ3UBnIxShind?usp=drive_link) pour tester.
+
+4. Pour calibrer avec un objet étiqueté de taille connue (comme un joint), ouvrez le notebook [`calib_box.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/camera_calibration_examples/calib_box.ipynb).
+   - Suivez les instructions pour obtenir la matrice de calibration.
+   - **Entrée** : Chemin vers l'image ; largeur et hauteur de l'objet.
+   - **Sortie** : Matrice de calibration incluant la longueur focale.
+   - Vous pouvez utiliser les données disponibles à ce [lien](https://drive.google.com/drive/u/1/folders/1QI4C71A9831hVXz8YHqBPtTgtgactjVV) pour tester.
+
+### 3. Estimation de la Taille des Objets
+
+Pour estimer la taille d'un objet, suivez ces étapes :
+
+1. Assurez-vous que la caméra a été calibrée (checkerboard ou box). Si la longueur focale est inconnue, suivez les étapes de calibration ci-dessus.
+2. Le modèle ne peut estimer la taille d'un objet que dans une vidéo (séquence d'images) où un objet de référence (ex. un joint) est également présent — car un problème 3D est résolu en 2D.
+3. Accédez au dossier `sewer_defects/examples/object_size_estimation_examples`.
+4. Ouvrez le notebook [`object_size.ipynb`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/object_size_estimation_examples/object_size.ipynb) ou lancez une des interfaces graphiques ([`object_size.py`](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/coudlabs/examples/object_size_estimation_examples/object_size.py) ou [`object_size.exe`](https://drive.google.com/file/d/1eyXLkkjrj9-Flr6CQTzy-hC2Ya4rijXf/view?usp=drive_link)).
+   - Modifiez les chemins vers les paramètres de calibration et la vidéo contenant l'objet de référence.
+   - **Entrée** :
+     - Chemin vers les données.
+     - Longueur focale de la caméra.
+     - Taille réelle de l'objet de référence (ex. diamètre de la conduite comme hauteur d'un joint).
+   - **Sortie** : Taille estimée de l'objet.
+   - Vous pouvez utiliser les données disponibles à ce [lien](https://drive.google.com/drive/u/1/folders/1U2gcpszOSbs0goN-ymdrUqw5MvOlxQTJ) pour tester.
+
+Notez que pour chaque fonctionnalité, des fichiers et configurations supplémentaires peuvent nécessiter des ajustements selon votre jeu de données et vos besoins spécifiques.
 
 
-## License
+## Données
 
-This project is licensed under the [Co-UDlabs Project](https://co-udlabs.eu/). Users are permitted to use, modify, and distribute the codes and data for personal, educational, or commercial purposes and acknowledge the project by [citing this repository](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/CITATION.cff). The full license can be read [here](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/LICENSE).
+Quelques exemples de données sont disponibles dans ce [dossier Google Drive](https://drive.google.com/drive/u/1/folders/1BoLSWbCj6WimaW4-Wca3CPkpgW5HJUqH) à des fins de test et d'expérimentation. Les images étiquetées constituent un petit échantillon et ne permettront pas d'obtenir des résultats précis pour l'entraînement du modèle. Ces données sont librement utilisables ; tant que vous citez ce projet, il n'y a aucun problème de droits d'auteur (voir la [licence du projet](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/LICENSE)).
+
+
+## Licence
+
+Ce projet est sous licence [Co-UDlabs Project](https://co-udlabs.eu/). Les utilisateurs sont autorisés à utiliser, modifier et distribuer les codes et les données à des fins personnelles, éducatives ou commerciales, en citant ce dépôt ([citation](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/CITATION.cff)). La licence complète est disponible [ici](https://github.com/ehsankazemi47/sewer_defects/blob/coudlabs/LICENSE).

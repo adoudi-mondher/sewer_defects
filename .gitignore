@@ -157,6 +157,9 @@ weights/
 
 
 
+# SUEZ documentation (confidential)
+docs/SUEZ/
+
 # changes for coudlabs -------------------------------------------------------------------------------------------------
 # ignore data
 coudlabs/data/*
